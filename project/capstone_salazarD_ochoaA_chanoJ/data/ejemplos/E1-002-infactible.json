@@ -1,0 +1,21 @@
+{
+  "id": "E1-002",
+  "level": 1,
+  "seed": null,
+  "feasible": false,
+  "slots": ["Mon-1", "Mon-2", "Tue-1", "Tue-2"],
+  "rooms": {"R1": 30, "R2": 60},
+  "courses": {
+    "C1": {"teacher": "T1", "students": 25, "groups": ["G1"]},
+    "C2": {"teacher": "T1", "students": 40, "groups": ["G2"]},
+    "C3": {"teacher": "T2", "students": 55, "groups": ["G1"]},
+    "C4": {"teacher": "T3", "students": 20, "groups": ["G2"]}
+  },
+  "constraints": [
+    {"type": "fixed_slot", "course": "C2", "slot": "Mon-1"},
+    {"type": "before", "a": "C3", "b": "C2"}
+  ],
+  "text": "Same department as E1-001, but now C2 must be at Mon-1 and C3 must take place in an earlier slot than C2. Mon-1 is the first slot, so no timetable exists.",
+  "solution": null,
+  "note": "Ejemplo SIN solución, escrito a mano para probar que el solver lo detecta. No es parte del benchmark."
+}

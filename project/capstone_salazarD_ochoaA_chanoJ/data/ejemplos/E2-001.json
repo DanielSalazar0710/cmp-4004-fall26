@@ -1,0 +1,34 @@
+{
+  "id": "E2-001",
+  "level": 2,
+  "seed": null,
+  "feasible": true,
+  "slots": ["Mon-1", "Mon-2", "Tue-1", "Tue-2", "Wed-1", "Wed-2"],
+  "rooms": {"R1": 35, "R2": 70},
+  "courses": {
+    "C1": {"teacher": "T1", "students": 30, "groups": ["G1"]},
+    "C2": {"teacher": "T2", "students": 60, "groups": ["G1", "G2"]},
+    "C3": {"teacher": "T1", "students": 20, "groups": ["G2"]},
+    "C4": {"teacher": "T3", "students": 65, "groups": ["G3"]},
+    "C5": {"teacher": "T4", "students": 25, "groups": ["G3"]},
+    "C6": {"teacher": "T2", "students": 35, "groups": ["G1"]}
+  },
+  "constraints": [
+    {"type": "fixed_slot", "course": "C2", "slot": "Tue-1"},
+    {"type": "unavailable", "teacher": "T1", "slot": "Wed-1"},
+    {"type": "unavailable", "teacher": "T1", "slot": "Wed-2"},
+    {"type": "before", "a": "C1", "b": "C3"},
+    {"type": "room_required", "course": "C6", "room": "R1"},
+    {"type": "not_same_day", "a": "C4", "b": "C5"}
+  ],
+  "text": "We need a timetable for 6 courses. The time slots, in chronological order, are Mon-1, Mon-2, Tue-1, Tue-2, Wed-1 and Wed-2. Room R1 seats 35 students and room R2 seats 70.\n\nCourses:\n- C1: teacher T1, 30 students, group G1.\n- C2: teacher T2, 60 students, groups G1 and G2.\n- C3: teacher T1, 20 students, group G2.\n- C4: teacher T3, 65 students, group G3.\n- C5: teacher T4, 25 students, group G3.\n- C6: teacher T2, 35 students, group G1.\n\nGeneral rules: every course gets exactly one slot and one room; a room cannot host two courses in the same slot; the room must seat all the students of the course; a teacher cannot teach two courses in the same slot; two courses taken by the same group cannot be in the same slot.\n\nAdditional requirements:\n1. C2 must be at Tue-1.\n2. T1 cannot teach on Wednesday (neither Wed-1 nor Wed-2).\n3. C1 must take place in an earlier slot than C3.\n4. C6 must be in room R1.\n5. C4 and C5 must be on different days.",
+  "solution": {
+    "C1": {"slot": "Mon-1", "room": "R1"},
+    "C2": {"slot": "Tue-1", "room": "R2"},
+    "C3": {"slot": "Mon-2", "room": "R1"},
+    "C4": {"slot": "Wed-1", "room": "R2"},
+    "C5": {"slot": "Mon-1", "room": "R2"},
+    "C6": {"slot": "Tue-2", "room": "R1"}
+  },
+  "note": "Ejemplo escrito a mano por nosotros para probar el código base; no es parte del benchmark."
+}

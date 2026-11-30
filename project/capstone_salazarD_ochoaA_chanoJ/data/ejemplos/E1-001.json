@@ -1,0 +1,27 @@
+{
+  "id": "E1-001",
+  "level": 1,
+  "seed": null,
+  "feasible": true,
+  "slots": ["Mon-1", "Mon-2", "Tue-1", "Tue-2"],
+  "rooms": {"R1": 30, "R2": 60},
+  "courses": {
+    "C1": {"teacher": "T1", "students": 25, "groups": ["G1"]},
+    "C2": {"teacher": "T1", "students": 40, "groups": ["G2"]},
+    "C3": {"teacher": "T2", "students": 55, "groups": ["G1"]},
+    "C4": {"teacher": "T3", "students": 20, "groups": ["G2"]}
+  },
+  "constraints": [
+    {"type": "unavailable", "teacher": "T1", "slot": "Mon-1"},
+    {"type": "before", "a": "C3", "b": "C2"},
+    {"type": "not_same_day", "a": "C1", "b": "C4"}
+  ],
+  "text": "A small department must schedule 4 courses. The time slots, in chronological order, are Mon-1, Mon-2, Tue-1 and Tue-2 (Monday periods 1 and 2, Tuesday periods 1 and 2). There are two rooms: R1 seats 30 students and R2 seats 60 students.\n\nCourses:\n- C1 is taught by T1, has 25 students and is taken by group G1.\n- C2 is taught by T1, has 40 students and is taken by group G2.\n- C3 is taught by T2, has 55 students and is taken by group G1.\n- C4 is taught by T3, has 20 students and is taken by group G2.\n\nGeneral rules: every course gets exactly one slot and one room; a room cannot host two courses in the same slot; the room must seat all the students of the course; a teacher cannot teach two courses in the same slot; two courses taken by the same group cannot be in the same slot.\n\nAdditional requirements:\n1. T1 is not available at Mon-1.\n2. C3 must take place in an earlier slot than C2.\n3. C1 and C4 must be on different days.",
+  "solution": {
+    "C1": {"slot": "Mon-2", "room": "R1"},
+    "C2": {"slot": "Tue-1", "room": "R2"},
+    "C3": {"slot": "Mon-1", "room": "R2"},
+    "C4": {"slot": "Tue-2", "room": "R1"}
+  },
+  "note": "Ejemplo escrito a mano por nosotros para probar el código base; no es parte del benchmark."
+}
