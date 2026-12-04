@@ -1,7 +1,7 @@
 {
-  "origen_problemas": "_soporte_local.py provisional; confirmar instancias con Daniel",
+  "origen_problemas": "problemas.py de integración",
   "python": "3.12.10",
-  "numpy": "2.5.5",
+  "numpy": "2.5.3",
   "defaults": {
     "pop": 50,
     "pmut": 0.05,
