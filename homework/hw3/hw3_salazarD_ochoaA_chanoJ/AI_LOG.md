@@ -1,25 +1,41 @@
 # AI_LOG · HW3 Optimization
 
-Política del curso: [`resources/ai-policy.md`](../../../resources/ai-policy.md). Cada uno llena su sección. Nadie marca como revisado algo que no revisó.
+Política del curso: [`resources/ai-policy.md`](../../../resources/ai-policy.md). Cada integrante llena su parte de "qué revisé y qué puedo explicar". Nadie marca como revisado algo que no revisó.
 
 ## Daniel Salazar
-- Herramienta y modelo:
-- Qué le pedí:
-- Qué acepté, qué corregí y por qué:
-- Qué revisé y qué puedo explicar sin ayuda: *(pendiente, lo lleno yo)*
+
+- **Herramienta:** Claude Code (asistente de programación), trabajando en mi laptop sobre el repo.
+- **Qué le pedimos:** la división del trabajo y el contrato común (`equipo/INDICACIONES.md`), la base (`budget.py`, `problemas.py`, `correr_todo.py`, `tests/test_contrato.py`), las baselines (`baselines.py`), el brazo LLM (`llm_ollama.py`, `evaluador_heuristicas.py`, `brazo_llm.py`), el experimento de Rastrigin rotada, `resumen.py`, la integración de las partes de Andretty y Jalil, el borrador de `REPORT.md` y el notebook.
+- **Decisiones tomadas con el equipo:** TSP en vez de mochila; opción A para el brazo LLM; presupuestos con la regla 10 000 × dimensión y 1 000 × ciudades; defaults fijados antes de correr.
+- **Qué corregimos durante el trabajo:**
+  - En la primera corrida del brazo LLM vimos que el modelo escribía heurísticas con `np.random.random()`. El evaluador las aceptaba y una "ganaba" por ruido. Paramos la corrida, el evaluador ahora construye cada tour dos veces con distinto azar global y marca esas heurísticas como `no_determinista`, y volvimos a correr todo. Las respuestas ya guardadas en `.llm_cache/` se reutilizaron solo cuando el prompt y la semilla eran idénticos.
+  - Las figuras de escalado y de cajas pasaron a escala logarítmica en los problemas continuos, porque en escala lineal no se distinguían los mejores métodos.
+  - Ollama respondió con error 500 a una petición concreta (semilla 7). Agregamos hasta 4 reintentos de la misma petición; como siguió fallando, el programa la registra como estado `error_llm` y ocupa su lugar en el presupuesto, en vez de detener la corrida o descartarla.
+  - Resultado final del brazo LLM: 390 programas generados en 10 semillas, 324 válidos (83.1 %) y 66 fallos clasificados en 6 tipos más `error_llm`, todos reportados.
+- **Qué verificamos:** 258 pruebas pasan; cada corrida comprueba que gastó exactamente su presupuesto y que la solución devuelta es válida y coincide con el mejor valor del `Budget`; el estudio de hiperparámetros de Andretty se volvió a correr con la base final y salió idéntico byte a byte.
+- **Qué revisé y qué puedo explicar sin ayuda:** *(pendiente, lo lleno yo)*
 
 ## Andretty Ochoa
-- Herramienta y modelo:
-- Qué le pedí:
-- Qué acepté, qué corregí y por qué:
-- Qué revisé y qué puedo explicar sin ayuda:
+
+- **Herramienta de apoyo:** Codex, utilizado como asistente de programación, depuración, pruebas y documentación, tomando como referencia `equipo/INDICACIONES.md`, la consigna y el issue #12. Su intervención incluyó generación de código; se declara expresamente para distinguir el apoyo recibido de la revisión personal del integrante.
+- **Apoyo solicitado y aportes incorporados:** implementación de GA y SA sin reutilizar una implementación previa de esos algoritmos del studio (`alg_ga.py` y `alg_sa.py`); preparación del estudio de hiperparámetros (`estudio_hiper.py`), pruebas de contrato, procesamiento de CSV, tabla de resultados, heatmaps y análisis descriptivo. “Desde cero” describe el origen de la implementación y no implica ausencia de asistencia de IA.
+- **Criterios técnicos de la implementación:** el GA emplea selección por torneo, cruce BLX-α y mutación gaussiana en continuo; para TSP utiliza cruce OX y mutación por inversión. Conserva un élite por generación. La probabilidad de mutación se interpreta por gen en continuo y por individuo en TSP. SA utiliza vecinos gaussianos o movimientos 2-opt, calibra la temperatura inicial con evaluaciones incluidas en el presupuesto y aplica enfriamiento exponencial según las evaluaciones disponibles.
+- **Depuración realizada con apoyo de la herramienta:** conservar la mejor candidata aunque el presupuesto termine a mitad de una generación; evitar cobrar nuevamente una evaluación ya realizada para el élite; comprobar que el resultado devuelto coincide con el mejor valor registrado por `Budget`. Toda candidata puntuada pasa por `budget(x)` y el azar del algoritmo procede del `rng` recibido.
+- **Validación automática y evidencia:** pruebas de presupuesto exacto, soluciones dentro del dominio o permutaciones válidas, reproducibilidad con la misma semilla y recuperación de la mejor solución en una tanda incompleta. La entrega local conjunta de Andretty y Jalil pasó 149 pruebas. El estudio del GA ejecutó 160 corridas reales: poblaciones {20, 50, 100, 200} × probabilidades de mutación {0.01, 0.05, 0.1, 0.2} × cinco semillas × dos problemas, Rastrigin 10 y TSP 30. Los valores se conservaron en CSV y las figuras y la tabla se generaron a partir de ellos.
+- **Interpretación de resultados:** el análisis compara cambios de las medianas entre configuraciones con la dispersión entre semillas. Se distingue una observación descriptiva de una prueba de significancia y no se modifican los defaults de la comparación principal a partir del estudio separado. La ejecución inicial empleó un soporte local provisional identificado en los metadatos; la verificación con la base final se consigna en la sección de integración de Daniel.
+- **Revisión individual y responsabilidad:** las pruebas automáticas documentan el comportamiento del código, pero no certifican que Andretty haya revisado o pueda explicar cada línea. La revisión personal debe confirmar, en particular, el funcionamiento de BLX-α y OX, el elitismo, la calibración de SA y la interpretación del estudio. Este registro no atribuye al integrante una revisión o comprensión que no haya confirmado.
 
 ## Jalil Chano
-- Herramienta y modelo:
-- Qué le pedí:
-- Qué acepté, qué corregí y por qué:
-- Qué revisé y qué puedo explicar sin ayuda:
+
+- **Herramienta de apoyo:** Codex, utilizado como asistente para adaptar código del curso, depurar casos límite, preparar pruebas y construir las visualizaciones, siguiendo `equipo/INDICACIONES.md` y el issue #13. Se declara tanto la generación de código con IA como la procedencia del código de referencia.
+- **Apoyo solicitado y aportes incorporados:** adaptación de PSO, ABC y ACO desde `studios/week-11/swarm.py` a `alg_pso.py`, `alg_abc.py` y `alg_aco.py`; desarrollo de `figuras.py`, pruebas de enjambre y de lectura de resultados, y CSV sintéticos para verificar el dibujo antes de contar con los resultados del runner. Estos algoritmos se presentan como adaptaciones del studio, con cambios descritos en sus docstrings.
+- **Criterios técnicos de la adaptación:** firma común `(budget, problema, rng, **params)`, parámetros por defecto explícitos y ninguna instancia TSP global. PSO y ABC operan en continuo; ACO opera sobre la matriz `problema.dist` del TSP. PSO mantiene `clamp=True`; cada tour puntuado por ACO consume una evaluación. Los tipos de problema no aplicables se rechazan con `NotImplementedError`.
+- **Depuración realizada con apoyo de la herramienta:** actualizar la mejor solución después de cada evaluación, incluso cuando termina el presupuesto en una población o colonia parcial, y conservar las mejoras obtenidas por scouts de ABC. Se evitó que una fuente de ABC se eligiera a sí misma como vecina. ACO calcula los pesos de selección en el dominio logarítmico para mejorar la estabilidad numérica, incluyendo el caso de ciudades coincidentes.
+- **Validación automática y evidencia:** pruebas de presupuesto exacto, reproducibilidad, dominio de las candidatas, permutaciones completas, casos de presupuesto pequeño y tipos no aplicables. También se comprobó ACO con distancias cero y la conservación de una mejora obtenida en la última evaluación. Estas comprobaciones forman parte de las 149 pruebas de la entrega local conjunta; la validación posterior de la integración se registra por separado en la sección de Daniel.
+- **Figuras y trazabilidad:** lectura de CSV con `csv`, cálculo con NumPy y gráficos con Matplotlib, sin pandas. Las nueve curvas de convergencia muestran mediana y banda IQR de diez semillas, con evaluaciones en el eje horizontal; los problemas continuos se representan en escala logarítmica. Se mantienen colores por algoritmo y líneas punteadas para las baselines. Se prepararon también escalado, cajas de valores finales y costo LLM por ronda. Los ejemplos sintéticos se guardaron separados de `results/` y se marcaron visiblemente; no se utilizaron como evidencia de rendimiento ni como costos reales del LLM.
+- **Revisión individual y responsabilidad:** las pruebas y la revisión visual asistida documentan el funcionamiento y la presentación, pero no certifican una revisión personal de Jalil. La revisión individual debe confirmar las actualizaciones de PSO, las fases de ABC, la construcción y el depósito de feromonas de ACO, el conteo de evaluaciones y la interpretación de mediana e IQR. Este registro no atribuye una comprensión o revisión humana que el integrante no haya confirmado.
 
 ## Brazo LLM del experimento (no es asistencia de programación)
-- Modelo: `qwen2.5:3b` en Ollama local, temperatura 0.7
-- Caché: `.llm_cache/`
+
+- Modelo `qwen2.5:3b` en Ollama local, temperatura 0.7, semilla distinta por llamada (`semilla × 1000 + llamada`).
+- Todas las respuestas están en `.llm_cache/` (prompt, opciones, texto, tokens y tiempo) y todos los programas generados, con su estado, en `results/llm_candidatos.jsonl`. No descartamos ningún fallo.

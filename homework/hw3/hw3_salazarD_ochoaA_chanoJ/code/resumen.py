@@ -19,6 +19,8 @@ def leer(nombre):
 
 
 def fmt(v):
+    if 100 <= abs(v) < 1e4:
+        return f"{v:.1f}"
     return "0" if v == 0 else (f"{v:.3g}" if abs(v) >= 1e-3 else f"{v:.1e}")
 
 
@@ -31,6 +33,15 @@ def principal(out):
         t[r["algoritmo"]].append(float(r["tiempo_s"]))
     problemas = sorted({k for k, _ in g}, key=lambda k: (k[0], k[1]))
     mejor = {k: min(min(v) for (kk, a), v in g.items() if kk == k) for k in problemas}
+    out.append("## Tabla compacta: mediana de 10 semillas (en negrita la mejor de cada fila; — = no aplica)\n")
+    out.append("| problema | " + " | ".join(ORDEN) + " |\n|---|" + "---|" * len(ORDEN))
+    for k in problemas:
+        meds = {a: np.median(g[k, a]) for a in ORDEN if (k, a) in g}
+        m0 = min(meds.values())
+        cel = [("**" + fmt(meds[a]) + "**" if meds[a] <= m0 * (1 + 1e-9) else fmt(meds[a]))
+               if a in meds else "—" for a in ORDEN]
+        out.append(f"| {k[0]} {k[1]} | " + " | ".join(cel) + " |")
+    out.append("")
     out.append("## Comparación principal (mediana [Q1, Q3] de 10 semillas; media ± desv.)\n")
     for k in problemas:
         out.append(f"### {k[0]} {k[1]}\n\n| método | mediana [Q1, Q3] | media ± desv. | éxitos |\n|---|---|---|---|")
