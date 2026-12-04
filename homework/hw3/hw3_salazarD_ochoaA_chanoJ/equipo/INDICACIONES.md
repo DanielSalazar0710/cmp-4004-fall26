@@ -24,9 +24,11 @@ Con esto tenemos **5 metaheurísticas** (la consigna pide al menos 3) y dos escr
 
 | Problema | Tamaños | Dominio | Presupuesto (evaluaciones) |
 |---|---|---|---|
-| Rastrigin | dim 2, 10, 30 | `[-5.12, 5.12]^d` | 5 000 / 20 000 / 60 000 |
-| Rosenbrock | dim 2, 10, 30 | `[-5.12, 5.12]^d` (igual que la semana 11) | 5 000 / 20 000 / 60 000 |
-| TSP euclidiano (100×100) | 20, 30, 50 ciudades | permutaciones | 20 000 cada uno |
+| Rastrigin | dim 2, 10, 30 | `[-5.12, 5.12]^d` | 20 000 / 100 000 / 300 000 |
+| Rosenbrock | dim 2, 10, 30 | `[-5.12, 5.12]^d` (igual que la semana 11) | 20 000 / 100 000 / 300 000 |
+| TSP euclidiano (100×100) | 20, 30, 50 ciudades | permutaciones | 20 000 / 30 000 / 50 000 |
+
+**Por qué esos presupuestos:** en continuo usamos la regla de las competencias CEC de optimización, **10 000 × dimensión** evaluaciones, que es el estándar de la literatura y escala con la dificultad. En TSP usamos la misma idea, **1 000 × número de ciudades**. Así el tope no lo elegimos a favor de ningún algoritmo, y lo podemos defender en el reporte.
 
 - **Mismo número de evaluaciones** para todos: ni iteraciones, ni generaciones, ni tiempo. Se cuenta con el `Budget` de la semana 11 (`studios/week-11/swarm.py`), copiado tal cual en `code/budget.py`.
 - **10 semillas** por configuración (`0..9`). Reportamos mediana con IQR (y media ± desviación en la tabla).
