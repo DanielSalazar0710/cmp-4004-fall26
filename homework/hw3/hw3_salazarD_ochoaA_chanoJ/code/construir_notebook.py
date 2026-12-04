@@ -23,7 +23,7 @@ def code(s):
 
 md("""
 # HW3 · Optimization: ¿qué metaheurística sirve para qué problema?
-**Equipo: Daniel Salazar, Andretty Ochoa y Jalil Chano · CMP-4004 · diciembre de 2026**
+**Equipo: Daniel Salazar, Andretty Ochoa y Jalil Chano · CMP-4004**
 
 Comparamos cinco metaheurísticas (GA, SA, PSO, ABC, ACO) contra dos baselines, con **el mismo número de
 evaluaciones**, 10 semillas y curvas con eje x = evaluaciones. Después le pedimos a un LLM local

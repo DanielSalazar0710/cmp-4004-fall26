@@ -155,17 +155,6 @@ pip install numpy matplotlib pytest requests
 3. **Brazo LLM, opción A (estilo FunSearch):** el modelo escribe una función de prioridad para construir tours de TSP; la ejecutamos en un proceso aparte con tiempo límite sobre instancias de entrenamiento; las mejores entran al prompt de la siguiente ronda. Se compara contra un GA que ajusta los parámetros numéricos de una heurística paramétrica. **Definición de "presupuesto igual":** mismo número de heurísticas candidatas evaluadas (cada una sobre las mismas instancias), reportando aparte llamadas, tokens y tiempo. La defensa de esa definición va en el reporte. Reportamos la tasa de compilación y de caídas, sin descartar fallos.
 4. Integración de los PR, corrida completa, Duel Scorecard, REPORT.md (No Free Lunch, "dónde pudimos ser injustos", párrafo de las metáforas), AI_LOG y el notebook para la clase.
 
-## 8. Fechas internas (tentativas)
-
-| Qué | Quién | Cuándo |
-|---|---|---|
-| Base y contrato en la rama | Daniel | domingo 6 de diciembre |
-| GA, SA y estudio de hiperparámetros (PR) | Andretty | miércoles 9 de diciembre |
-| PSO, ABC, ACO y figuras (PR) | Jalil | miércoles 9 de diciembre |
-| Brazo LLM, corrida completa y reporte | Daniel | después de integrar |
-
-Las ajustamos cuando confirmemos la fecha de entrega con el profe. Si alguien no alcanza su parte, avise en el grupo con tiempo y la terminamos entre todos al final.
-
-## 9. AI_LOG
+## 8. AI_LOG
 
 Cada uno llena su sección de `AI_LOG.md` con qué le pidió a la IA, qué aceptó, qué corrigió y qué puede explicar sin ayuda. **Nadie marca que revisó algo que no revisó.**

@@ -1,6 +1,6 @@
 # HW3 · Optimization: comparación justa de metaheurísticas
 
-**Equipo:** Daniel Salazar, Andretty Ochoa, Jalil Chano · CMP-4004 · diciembre de 2026
+**Equipo:** Daniel Salazar, Andretty Ochoa, Jalil Chano · CMP-4004
 
 Todos los números salen de `results/*.csv` y están tabulados en [`results/resumen.md`](results/resumen.md), que genera `code/resumen.py`. Cómo reproducirlo: [`README.md`](README.md).
 

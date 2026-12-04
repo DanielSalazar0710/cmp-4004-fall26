@@ -1,4 +1,4 @@
-@oandretty010, esta es tu parte de la HW3 (Optimization). Te tocan los **dos algoritmos escritos desde cero** (la consigna exige al menos uno) y el **estudio de hiperparámetros**. Entrega interna tentativa: **miércoles 9 de diciembre**. El detalle completo (contrato común, firma de los algoritmos, formato de CSV y criterios) está en la sección 5 de [INDICACIONES.md](https://github.com/DanielSalazar0710/cmp-4004-fall26/blob/hw3-salazarD/homework/hw3/hw3_salazarD_ochoaA_chanoJ/equipo/INDICACIONES.md).
+@oandretty010, esta es tu parte de la HW3 (Optimization). Te tocan los **dos algoritmos escritos desde cero** (la consigna exige al menos uno) y el **estudio de hiperparámetros**. El detalle completo (contrato común, firma de los algoritmos, formato de CSV y criterios) está en la sección 5 de [INDICACIONES.md](https://github.com/DanielSalazar0710/cmp-4004-fall26/blob/hw3-salazarD/homework/hw3/hw3_salazarD_ochoaA_chanoJ/equipo/INDICACIONES.md).
 
 Trabajas en la rama `hw3-ochoaA`, creada desde `hw3-salazarD`, y abres un PR hacia `hw3-salazarD`. Mientras subo la base puedes programar contra la sección 3 (el contrato).
 
